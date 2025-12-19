@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1e2d4d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>ТОЯMO СУШИ — Премиальные суши с доставкой</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e2d4d;
+            --primary-light: #2a3d63;
+            --accent: #c65d4a;
+            --accent-light: #d47563;
+            --cream: #f5f2ed;
+            --cream-dark: #ebe6de;
+            --white: #ffffff;
+            --text: #1e2d4d;
+            --text-light: #5a6579;
+            --shadow: rgba(30, 45, 77, 0.1);
+            --shadow-strong: rgba(30, 45, 77, 0.2);
+            --glass: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --nav-height: 88px;
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: calc(var(--nav-height) + 50px);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Typography */
+        .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 12px 20px;
+            padding-top: calc(12px + env(safe-area-inset-top, 0px));
+        }
+
+        .header-content {
+            max-width: 430px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 44px;
+            width: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .delivery-time {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .delivery-time svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent);
+        }
+
+        .delivery-time span {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main {
+            padding-top: calc(70px + env(safe-area-inset-top, 0px));
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 24px 20px 32px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.15;
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 430px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--primary);
+            margin-bottom: 12px;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.6;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            margin: 0 20px 32px;
+            max-width: 430px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .promo-banner img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .promo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(25, 20, 20, 0.85) 0%,
+                rgba(40, 30, 30, 0.6) 50%,
+                rgba(50, 35, 30, 0.4) 100%
+            );
+            backdrop-filter: blur(1px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .promo-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--accent-light);
+            margin-bottom: 8px;
+        }
+
+        .promo-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .promo-btn {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            color: var(--primary);
+            padding: 12px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            width: fit-content;
+            transition: all 0.3s ease;
+        }
+
+        .promo-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 0 20px 24px;
+            max-width: 430px;
+            margin: 0 auto;
+        }
+
+        .categories-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 16px 0 4px;
+        }
+
+        .categories-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-pill {
+            flex-shrink: 0;
+            padding: 12px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            background: var(--white);
+            color: var(--text);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow);
+            position: relative;
+        }
+
+        .category-pill.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .category-pill:active {
+            transform: scale(0.95);
+        }
+
+        .category-pill.soon {
+            color: var(--text-light);
+            cursor: default;
+        }
+
+        .category-pill.soon::after {
+            content: 'скоро';
+            position: absolute;
+            top: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            background: var(--accent);
+            color: var(--white);
+            font-size: 9px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .category-pill.soon:active {
+            transform: none;
+        }
+
+        /* Section */
+        .section {
+            padding: 0 20px 32px;
+            max-width: 430px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .section-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.15s; }
+        .product-card:nth-child(3) { animation-delay: 0.2s; }
+        .product-card:nth-child(4) { animation-delay: 0.25s; }
+
+        .product-card:active {
+            transform: scale(0.98);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            padding-top: 100%;
+            overflow: hidden;
+        }
+
+        .product-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .product-info {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            height: 130px;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+            line-height: 1.3;
+            min-height: 40px;
+        }
+
+        .product-weight {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .product-price span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .product-actions {
+            flex-shrink: 0;
+        }
+
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:active {
+            transform: scale(0.9);
+            background: var(--accent);
+        }
+
+        .add-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Quantity Control */
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 4px;
+            height: 40px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--white);
+            color: var(--primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .qty-btn:active {
+            transform: scale(0.9);
+        }
+
+        .qty-value {
+            font-size: 14px;
+            font-weight: 600;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        /* Divider Section */
+        .divider-section {
+            position: relative;
+            margin: 20px 0 40px;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .divider-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .divider-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                160deg,
+                rgba(20, 18, 18, 0.4) 0%,
+                rgba(30, 25, 25, 0.55) 50%,
+                rgba(25, 20, 20, 0.75) 100%
+            );
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .divider-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 12px;
+            line-height: 1.2;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .divider-text {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 300px;
+            line-height: 1.6;
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Delivery Section */
+        .delivery-section {
+            background: var(--primary);
+            padding: 40px 20px;
+            margin: 0 0 32px;
+        }
+
+        .delivery-content {
+            max-width: 430px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .delivery-info {
+            text-align: center;
+        }
+
+        .delivery-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 10px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .delivery-badge svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .delivery-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .delivery-desc {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .delivery-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .delivery-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Features Section - Premium */
+        .features {
+            padding: 48px 20px;
+            max-width: 430px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--white) 50%, var(--cream) 100%);
+        }
+
+        .features-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .features-row {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .features-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100px;
+        }
+
+        .feature-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, var(--white) 0%, var(--cream) 100%);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 4px 16px rgba(30, 45, 77, 0.06),
+                0 1px 2px rgba(30, 45, 77, 0.04);
+        }
+
+        .feature-circle svg {
+            width: 28px;
+            height: 28px;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:active .feature-circle {
+            transform: scale(0.95);
+        }
+
+        .feature-item:active .feature-circle svg {
+            color: var(--primary);
+        }
+
+        .feature-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .feature-value {
+            font-size: 12px;
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+
+        /* Horizontal Features Strip */
+        .features-strip {
+            background: var(--primary);
+            padding: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .features-strip::before,
+        .features-strip::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 60px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .features-strip::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+        }
+
+        .features-strip::after {
+            right: 0;
+            background: linear-gradient(90deg, transparent 0%, var(--primary) 100%);
+        }
+
+        .strip-content {
+            display: flex;
+            animation: scrollStrip 25s linear infinite;
+            white-space: nowrap;
+            will-change: transform;
+        }
+
+        @keyframes scrollStrip {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .strip-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 28px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .strip-item span {
+            color: var(--accent-light);
+            font-size: 10px;
+        }
+
+        /* Service Zone Section */
+        .zone-section {
+            padding: 40px 20px;
+            max-width: 430px;
+            margin: 0 auto;
+        }
+
+        .zone-content {
+            background: var(--white);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px var(--shadow);
+        }
+
+        .zone-map {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .zone-map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .zone-map::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                transparent 60%,
+                rgba(255, 255, 255, 0.1) 100%
+            );
+        }
+
+        .zone-info {
+            padding: 24px;
+        }
+
+        .zone-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .zone-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .zone-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .zone-features {
+            display: flex;
+            gap: 16px;
+        }
+
+        .zone-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--cream);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .zone-feature-icon {
+            font-size: 16px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 0 0 40px;
+        }
+
+        .gallery-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0 20px;
+        }
+
+        .gallery-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-item {
+            flex-shrink: 0;
+            width: 200px;
+            height: 260px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20, 15, 15, 0.5) 0%, transparent 50%);
+        }
+
+        /* Bottom Navigation - Liquid Glass iOS 26 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 50px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 12px 16px;
+            padding-bottom: 12px;
+        }
+
+        .bottom-nav::before {
+            content: '';
+            position: absolute;
+            inset: 8px 12px 8px 12px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(255, 255, 255, 0.75) 40%,
+                rgba(245, 242, 237, 0.85) 100%
+            );
+            backdrop-filter: blur(50px) saturate(200%);
+            -webkit-backdrop-filter: blur(50px) saturate(200%);
+            border-radius: 28px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 
+                0 8px 40px rgba(30, 45, 77, 0.15),
+                0 2px 12px rgba(30, 45, 77, 0.1),
+                inset 0 2px 0 rgba(255, 255, 255, 1),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        .bottom-nav::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            right: 12px;
+            height: 50%;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.8) 0%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            border-radius: 28px 28px 50% 50%;
+            pointer-events: none;
+        }
+
+        .nav-content {
+            position: relative;
+            z-index: 1;
+            max-width: 430px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            box-shadow: 0 4px 16px rgba(30, 45, 77, 0.3);
+        }
+
+        .nav-item:not(.active):active {
+            background: rgba(30, 45, 77, 0.08);
+            transform: scale(0.95);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active svg {
+            color: var(--white);
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active span {
+            color: var(--white);
+        }
+
+        .nav-cart {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .cart-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 45, 77, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .cart-sheet {
+            position: relative;
+            background: var(--white);
+            border-radius: 28px 28px 0 0;
+            max-height: 85vh;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal.active .cart-sheet {
+            transform: translateY(0);
+        }
+
+        .cart-handle {
+            width: 36px;
+            height: 5px;
+            background: var(--cream-dark);
+            border-radius: 100px;
+            margin: 12px auto;
+        }
+
+        .cart-header {
+            padding: 0 24px 20px;
+            border-bottom: 1px solid var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .cart-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-close svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-light);
+        }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cart-empty svg {
+            width: 80px;
+            height: 80px;
+            color: var(--cream-dark);
+            margin-bottom: 20px;
+        }
+
+        .cart-empty-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .cart-empty-text {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--cream);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cart-item-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-weight {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .cart-item-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-item-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cart-footer {
+            padding: 20px 24px;
+            padding-bottom: calc(20px + var(--safe-area-bottom));
+            border-top: 1px solid var(--cream);
+            background: var(--white);
+        }
+
+        .cart-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .cart-summary-row.total {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-top: 12px;
+            border-top: 1px solid var(--cream);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 16px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:active {
+            transform: scale(0.98);
+            background: var(--accent);
+        }
+
+        .checkout-btn:disabled {
+            background: var(--cream-dark);
+            color: var(--text-light);
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .success-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .success-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 45, 77, 0.8);
+            backdrop-filter: blur(8px);
+        }
+
+        .success-content {
+            position: relative;
+            background: var(--white);
+            border-radius: 28px;
+            padding: 48px 32px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .success-modal.active .success-content {
+            transform: scale(1);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: successPulse 0.6s ease-out;
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            color: var(--white);
+        }
+
+        .success-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .success-text {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .success-order {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .success-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .success-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes successPulse {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Desktop Adaptation */
+        @media (min-width: 768px) {
+            body {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+                min-height: 100vh;
+                padding: 40px 20px calc(40px + var(--nav-height));
+            }
+
+            .mobile-container {
+                width: 430px;
+                background: var(--cream);
+                border-radius: 40px;
+                overflow: hidden;
+                box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+                position: relative;
+            }
+
+            .header {
+                position: sticky;
+                border-radius: 40px 40px 0 0;
+            }
+
+            .main {
+                padding-top: 0;
+            }
+
+            .bottom-nav {
+                position: sticky;
+                max-width: 430px;
+                margin: 0 auto;
+                padding-bottom: 12px;
+            }
+
+            .bottom-nav::before {
+                border-radius: 24px;
+                inset: 8px 12px 8px 12px;
+            }
+
+            .cart-modal, .success-modal {
+                position: absolute;
+            }
+
+            .desktop-badge {
+                display: block;
+                text-align: center;
+                color: rgba(255, 255, 255, 0.6);
+                font-size: 13px;
+                margin-top: 24px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .mobile-container {
+                width: 100%;
+            }
+
+            .desktop-badge {
+                display: none;
+            }
+        }
+
+        /* Footer Info */
+        .footer-info {
+            padding: 32px 20px 48px;
+            max-width: 430px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 52px;
+            margin-bottom: 16px;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:active {
+            transform: scale(0.95);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <img src="logo.jpg" alt="ТОЯMO СУШИ" class="logo">
+                <div class="header-right">
+                    <div class="delivery-time">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        Доставка <span>30-45 мин</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        ПРЕМИУМ КАЧЕСТВО
+                    </div>
+                    <h1 class="hero-title">
+                        Искусство <span>японской</span> кухни
+                    </h1>
+                    <p class="hero-subtitle">
+                        Свежайшие ингредиенты, авторские рецепты и доставка в идеальном виде
+                    </p>
+                </div>
+            </section>
+
+            <!-- Promo Banner -->
+            <div class="promo-banner">
+                <img src="5.jpg" alt="Promo">
+                <div class="promo-overlay">
+                    <div class="promo-tag">СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ</div>
+                    <div class="promo-title">Скидка 15% на первый заказ</div>
+                    <a href="#menu" class="promo-btn">
+                        Выбрать блюда
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <div class="categories-scroll">
+                    <button class="category-pill active" data-category="all">Всё меню</button>
+                    <button class="category-pill" data-category="rolls">Роллы</button>
+                    <button class="category-pill soon" data-category="sushi">Суши</button>
+                    <button class="category-pill soon" data-category="sets">Сеты</button>
+                    <button class="category-pill soon" data-category="hot">Горячее</button>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <section class="section" id="menu">
+                <div class="section-header">
+                    <h2 class="section-title">Популярное</h2>
+                    <a href="#" class="section-link">Смотреть всё</a>
+                </div>
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Divider Section 1 -->
+            <div class="divider-section">
+                <img src="6.jpg" alt="Атмосфера" class="divider-image">
+                <div class="divider-overlay">
+                    <h3 class="divider-title">Традиции вкуса</h3>
+                    <p class="divider-text">Каждое блюдо — это история, рассказанная через безупречное сочетание вкусов</p>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <section class="features">
+                <h3 class="features-title">Почему выбирают нас</h3>
+                <div class="features-row">
+                    <div class="feature-item">
+                        <div class="feature-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div class="feature-label">Свежесть</div>
+                        <div class="feature-value">каждый день</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="feature-label">30-45 мин</div>
+                        <div class="feature-value">доставка</div>
+                    </div>
+                </div>
+                <div class="features-row">
+                    <div class="feature-item">
+                        <div class="feature-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6V13.87z"/>
+                                <line x1="6" y1="17" x2="18" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="feature-label">Шеф-повар</div>
+                        <div class="feature-value">из Японии</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                        </div>
+                        <div class="feature-label">Премиум</div>
+                        <div class="feature-value">ингредиенты</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Animated Strip -->
+            <div class="features-strip">
+                <div class="strip-content">
+                    <div class="strip-item"><span>★</span> Свежая рыба каждый день</div>
+                    <div class="strip-item"><span>★</span> Бесплатная доставка от 1500₽</div>
+                    <div class="strip-item"><span>★</span> Скидка 15% на первый заказ</div>
+                    <div class="strip-item"><span>★</span> Авторские рецепты</div>
+                    <div class="strip-item"><span>★</span> Свежая рыба каждый день</div>
+                    <div class="strip-item"><span>★</span> Бесплатная доставка от 1500₽</div>
+                    <div class="strip-item"><span>★</span> Скидка 15% на первый заказ</div>
+                    <div class="strip-item"><span>★</span> Авторские рецепты</div>
+                </div>
+            </div>
+
+            <!-- Delivery Section -->
+            <section class="delivery-section">
+                <div class="delivery-content">
+                    <div class="delivery-info">
+                        <div class="delivery-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"/>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                                <circle cx="5.5" cy="18.5" r="2.5"/>
+                                <circle cx="18.5" cy="18.5" r="2.5"/>
+                            </svg>
+                            БЕСПЛАТНАЯ ДОСТАВКА
+                        </div>
+                        <h3 class="delivery-title">Доставим бережно</h3>
+                        <p class="delivery-desc">При заказе от 1500 ₽ доставка бесплатно по всему городу</p>
+                    </div>
+                    <div class="delivery-image">
+                        <img src="8.jpg" alt="Доставка ТОЯMO">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Atmosphere Section -->
+            <section class="zone-section">
+                <div class="zone-content">
+                    <div class="zone-map">
+                        <img src="10.jpg" alt="Атмосфера ТОЯMO">
+                    </div>
+                    <div class="zone-info">
+                        <div class="zone-badge">✨ Наше пространство</div>
+                        <h3 class="zone-title">Уютная атмосфера</h3>
+                        <p class="zone-desc">Современный интерьер в японском стиле. Приходите насладиться блюдами у нас или закажите доставку</p>
+                        <div class="zone-features">
+                            <div class="zone-feature">
+                                <span class="zone-feature-icon">🍵</span>
+                                <span>Зал на 30 мест</span>
+                            </div>
+                            <div class="zone-feature">
+                                <span class="zone-feature-icon">📍</span>
+                                <span>Центр города</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery -->
+            <section class="gallery-section">
+                <div class="section" style="padding-bottom: 16px;">
+                    <div class="section-header">
+                        <h2 class="section-title">Галерея</h2>
+                    </div>
+                </div>
+                <div class="gallery-scroll">
+                    <div class="gallery-item">
+                        <img src="5.jpg" alt="Gallery 1">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="6.jpg" alt="Gallery 2">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="7.jpg" alt="Gallery 3">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Divider Section 2 -->
+            <div class="divider-section">
+                <img src="7.jpg" alt="Атмосфера" class="divider-image">
+                <div class="divider-overlay">
+                    <h3 class="divider-title">Открытие скоро</h3>
+                    <p class="divider-text">Следите за нашими обновлениями в социальных сетях</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer-info">
+                <img src="logo.jpg" alt="ТОЯMO" class="footer-logo">
+                <p class="footer-text">Премиальные суши с доставкой</p>
+                <p class="footer-text">Ежедневно с 10:00 до 23:00</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </a>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-content">
+                <a href="#" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span>Главная</span>
+                </a>
+                <a href="#menu" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"/>
+                        <line x1="8" y1="12" x2="21" y2="12"/>
+                        <line x1="8" y1="18" x2="21" y2="18"/>
+                        <line x1="3" y1="6" x2="3.01" y2="6"/>
+                        <line x1="3" y1="12" x2="3.01" y2="12"/>
+                        <line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                    <span>Меню</span>
+                </a>
+                <a href="#" class="nav-item nav-cart" onclick="openCart()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span>Корзина</span>
+                    <div class="cart-badge" id="cart-badge" style="display: none;">0</div>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>Профиль</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Cart Modal -->
+        <div class="cart-modal" id="cart-modal">
+            <div class="cart-backdrop" onclick="closeCart()"></div>
+            <div class="cart-sheet">
+                <div class="cart-handle"></div>
+                <div class="cart-header">
+                    <h2 class="cart-title">Корзина</h2>
+                    <button class="cart-close" onclick="closeCart()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="cart-body" id="cart-body">
+                    <div class="cart-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <div class="cart-empty-title">Корзина пуста</div>
+                        <div class="cart-empty-text">Добавьте что-нибудь вкусное из меню</div>
+                    </div>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-summary" id="cart-summary" style="display: none;">
+                        <div class="cart-summary-row">
+                            <span>Стоимость товаров</span>
+                            <span id="subtotal">0 ₽</span>
+                        </div>
+                        <div class="cart-summary-row">
+                            <span>Доставка</span>
+                            <span id="delivery-cost">Бесплатно</span>
+                        </div>
+                        <div class="cart-summary-row total">
+                            <span>Итого</span>
+                            <span id="total">0 ₽</span>
+                        </div>
+                    </div>
+                    <button class="checkout-btn" id="checkout-btn" onclick="checkout()" disabled>
+                        Оформить заказ
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="success-modal" id="success-modal">
+            <div class="success-backdrop" onclick="closeSuccess()"></div>
+            <div class="success-content">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <h3 class="success-title">Заказ оформлен!</h3>
+                <p class="success-text">Спасибо за заказ! Мы уже готовим ваши суши. Курьер свяжется с вами в ближайшее время.</p>
+                <p class="success-order" id="order-number">Заказ #12847</p>
+                <button class="success-btn" onclick="closeSuccess()">Отлично!</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="desktop-badge">
+        Мобильная версия сайта ТОЯMO СУШИ
+    </div>
+
+    <script>
+        // Products Data
+        const products = [
+            {
+                id: 1,
+                name: 'Филадельфия Классик',
+                weight: '280 г • 8 шт',
+                price: 590,
+                image: '1.jpg',
+                badge: 'ХИТ',
+                category: 'rolls'
+            },
+            {
+                id: 2,
+                name: 'Дракон с угрём',
+                weight: '320 г • 8 шт',
+                price: 720,
+                image: '2.jpg',
+                badge: 'NEW',
+                category: 'rolls'
+            },
+            {
+                id: 3,
+                name: 'Калифорния Премиум',
+                weight: '260 г • 8 шт',
+                price: 550,
+                image: '3.jpg',
+                badge: null,
+                category: 'rolls'
+            },
+            {
+                id: 4,
+                name: 'Запечённый лосось',
+                weight: '300 г • 8 шт',
+                price: 640,
+                image: '4.jpg',
+                badge: 'ТОП',
+                category: 'hot'
+            }
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" data-id="${product.id}">
+                    <div class="product-image-wrapper">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-weight">${product.weight}</div>
+                        <div class="product-footer">
+                            <div class="product-price">${product.price} <span>₽</span></div>
+                            <div class="product-actions" id="actions-${product.id}">
+                                ${renderProductActions(product.id)}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProductActions(productId) {
+            const cartItem = cart.find(item => item.id === productId);
+            if (cartItem) {
+                return `
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateCart(${productId}, -1)">−</button>
+                        <span class="qty-value">${cartItem.qty}</span>
+                        <button class="qty-btn" onclick="updateCart(${productId}, 1)">+</button>
+                    </div>
+                `;
+            }
+            return `
+                <button class="add-btn" onclick="addToCart(${productId})">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                </button>
+            `;
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.push({ ...product, qty: 1 });
+                updateUI();
+                // Haptic feedback simulation
+                if (navigator.vibrate) navigator.vibrate(10);
+            }
+        }
+
+        function updateCart(productId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += delta;
+                if (cart[itemIndex].qty <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                updateUI();
+            }
+        }
+
+        function updateUI() {
+            // Update product cards
+            products.forEach(product => {
+                const actionsEl = document.getElementById(`actions-${product.id}`);
+                if (actionsEl) {
+                    actionsEl.innerHTML = renderProductActions(product.id);
+                }
+            });
+
+            // Update cart badge
+            const badge = document.getElementById('cart-badge');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            if (totalItems > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = totalItems;
+            } else {
+                badge.style.display = 'none';
+            }
+
+            // Update cart modal
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartBody = document.getElementById('cart-body');
+            const cartSummary = document.getElementById('cart-summary');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cart.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="cart-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <div class="cart-empty-title">Корзина пуста</div>
+                        <div class="cart-empty-text">Добавьте что-нибудь вкусное из меню</div>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                checkoutBtn.disabled = true;
+            } else {
+                cartBody.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-weight">${item.weight}</div>
+                            <div class="cart-item-footer">
+                                <div class="cart-item-price">${item.price * item.qty} ₽</div>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="updateCart(${item.id}, -1)">−</button>
+                                    <span class="qty-value">${item.qty}</span>
+                                    <button class="qty-btn" onclick="updateCart(${item.id}, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                const deliveryCost = subtotal >= 1500 ? 0 : 200;
+                const total = subtotal + deliveryCost;
+
+                document.getElementById('subtotal').textContent = `${subtotal} ₽`;
+                document.getElementById('delivery-cost').textContent = deliveryCost === 0 ? 'Бесплатно' : `${deliveryCost} ₽`;
+                document.getElementById('total').textContent = `${total} ₽`;
+
+                cartSummary.style.display = 'flex';
+                checkoutBtn.disabled = false;
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function checkout() {
+            closeCart();
+            const orderNumber = Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('order-number').textContent = `Заказ #${orderNumber}`;
+            document.getElementById('success-modal').classList.add('active');
+            cart = [];
+            updateUI();
+        }
+
+        function closeSuccess() {
+            document.getElementById('success-modal').classList.remove('active');
+        }
+
+        // Category Filter
+        document.querySelectorAll('.category-pill').forEach(pill => {
+            pill.addEventListener('click', function() {
+                // Don't activate "soon" categories
+                if (this.classList.contains('soon')) {
+                    return;
+                }
+                document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                // Filter logic can be added here
+            });
+        });
+
+        // Navigation active state
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.classList.contains('nav-cart')) {
+                    e.preventDefault();
+                    return;
+                }
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+</html>
+
